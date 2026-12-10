@@ -1,0 +1,11 @@
+{
+  "manifest_version": "1.0.0",
+  "edge_app": {
+    "app_name": "edge_app_passthrough",
+    "file_name": "edge_app_passthrough.arm64.aot",
+    "version": "1.1.6",
+    "app_dtdl_file": "edge_app_passthrough_interface.json",
+    "referred_dtdl_files": [],
+    "compiled_flg": true
+  }
+}

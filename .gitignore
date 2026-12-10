@@ -1,0 +1,36 @@
+# Downloaded reference tools and source checkout
+/reference/wamrc
+/reference/wamrc.tar.gz
+/reference/wasm-micro-runtime/
+
+# Binary samples, archives, and snapshots kept under reference
+/reference/**/*.aot
+/reference/**/*.wasm
+/reference/**/*.bin
+/reference/**/*.zip
+/reference/**/*.tar
+/reference/**/*.tar.gz
+/reference/**/*.tgz
+/reference/**/*.7z
+/reference/**/*.snap
+/reference/**/*.snapshot
+/reference/**/*.core
+/reference/**/*.dmp
+/reference/**/*.png
+/reference/**/*.jpg
+/reference/**/*.jpeg
+/reference/**/*.webp
+
+# Ghidra projects and macOS metadata generated in reference samples
+/reference/**/*.gpr
+/reference/**/*.lock
+/reference/**/*.lock~
+/reference/**/*.rep/
+/reference/**/._*
+
+# Binary audio/video captures in reference samples
+/reference/**/*.wav
+/reference/**/*.mp3
+/reference/**/*.mp4
+/reference/**/*.raw
+/reference/**/*.pcm
