@@ -2,7 +2,7 @@
 
 reference: WAMR (wasm-micro-runtime). the prebuilt `wamrc` **2.4.5** emits AOT
 **version 5**; the source at `AOT_CURRENT_VERSION` is at **6** (master). the format
-is versioned and not stable across releases — treat the version field as
+is versioned and not stable across releases - treat the version field as
 load-bearing (older shipping firmware may be v3/v4).
 
 all multi-byte reads in WAMR's aot loader are **alignment-aware**: the pointer is
@@ -11,7 +11,7 @@ starts on a 4-byte boundary (padding bytes appear between sections).
 
 ## file layout
 
-```
+```bash
 u32 magic     = 0x746f6100   ("\0aot", mirrors wasm's "\0asm")
 u32 version   = 5 (wamrc 2.4.5) | 6 (master)
 sections:  [ u32 type | u32 size | u8 body[size] ]  (each header 4-aligned)
@@ -48,7 +48,7 @@ sections:  [ u32 type | u32 size | u8 body[size] ]  (each header 4-aligned)
 
 ## worked example (`reference/corpus/add.aot`, x86_64)
 
-```
+```bash
 0x00: 00 61 6f 74   magic "\0aot"
 0x04: 05 00 00 00   version 5
 0x08: TARGET_INFO(48)  -> e_machine 0x3e, arch "x86_64"
@@ -61,7 +61,7 @@ sections:  [ u32 type | u32 size | u8 body[size] ]  (each header 4-aligned)
 
 ## EXPORT section body (`load_exports` / `load_string`)
 
-```
+```bash
 u32 export_count
 repeat export_count times:
   u32   index         (align 4)
@@ -75,14 +75,14 @@ symbols over the native TEXT blob.
 
 ## FUNCTION section body (`load_function_section`)
 
-```
+```bash
 text_offsets[func_count]        each u64 on a 64-bit target, else u32 (offset into TEXT)
 func_type_indexes[func_count]   u32 each
 [ max_local_cell_nums[func_count], max_stack_cell_nums[func_count] ]  u32 each,
                                 only when the module was built with AOT stack frames
 ```
 
-gotcha: **`func_count` is NOT in this section** — it lives deep inside INIT_DATA
+gotcha: **`func_count` is NOT in this section** - it lives deep inside INIT_DATA
 (after memory/table/type/import-global/global/import-func info). unaot avoids that
 whole parse by deriving `func_count` from the section size and the target word size,
 then **validating**: every text offset must be `< TEXT size` and non-decreasing. it
@@ -96,7 +96,7 @@ EXPORT entry with `kind=func, index == import_func_count + i` (unaot assumes
 
 ## RELOCATION section body (`load_relocation_section`)
 
-```
+```bash
 u32 symbol_count
 u32 symbol_offsets[symbol_count]      -- byte offset of each symbol into str_buf
 u32 total_string_len

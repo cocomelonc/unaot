@@ -1,4 +1,4 @@
-# sony aitrios edge apps (raspberry pi ai camera / imx500) — confirmed vendor .aot
+# sony aitrios edge apps (raspberry pi ai camera / imx500) - confirmed vendor .aot
 
 status: **positive** (2026-10-01). first vendor-built, publicly downloadable wamr `.aot`.
 
